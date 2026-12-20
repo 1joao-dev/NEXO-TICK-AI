@@ -24,9 +24,15 @@ Abra http://localhost:3000. Use **Simular dados aleatórios** para testar sem co
 Importe o repositório. A configuração usa `public` como saída e uma função Node em `api/telegram.js`.
 
 ## Telegram (configuração privada)
-Crie o bot no BotFather; adicione os valores `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET` e `TELEGRAM_ALLOWED_CHAT_ID` nas variáveis do projeto na Vercel. Use um segredo aleatório (32 caracteres ou mais). Restrinja o bot ao identificador do seu chat. Nunca publique tokens, nem compartilhe credenciais em mensagens.
+Crie o bot no BotFather e configure as variáveis de produção na Vercel:
+- `TELEGRAM_BOT_TOKEN`: token privado do BotFather.
+- `TELEGRAM_SETUP_SECRET`: chave privada forte (32 caracteres ou mais), usada somente na tela de ativação.
+- `TELEGRAM_WEBHOOK_SECRET`: segredo aleatório independente (32–256 caracteres alfanuméricos, hífen ou sublinhado).
+- `PUBLIC_URL`: origem HTTPS de produção.
 
-Depois de habilitar as configurações, registre o webhook com `npm run telegram:webhook`, usando as variáveis privadas `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET` e `PUBLIC_URL` no seu ambiente local. Não é necessário nenhum token Deriv para leitura de dados públicos.
+Faça um redeploy; abra `/telegram-setup.html`, digite a chave de ativação e registre o webhook. No chat **privado** com o bot, envie `/id` e copie o identificador retornado para `TELEGRAM_ALLOWED_CHAT_ID` na Vercel. Faça outro redeploy. Sem essa variável, o bot só permite `/id` em chat privado; depois, responde apenas ao chat autorizado. O token nunca é enviado ao navegador ou ao GitHub.
+
+Alternativamente, registre o webhook com `npm run telegram:webhook`, usando variáveis privadas no ambiente local. Não é necessário token Deriv para leitura de dados públicos.
 
 A integração 24/7 ainda não está implementada: funções Vercel não são um processo permanente. O bot responde sob demanda e a página monitora enquanto conectada. Para monitoramento contínuo será necessário um worker persistente, armazenamento e deduplicação de eventos, sem executar operações financeiras.
 
